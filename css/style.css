@@ -1,0 +1,260 @@
+/* ==========================================
+   1. RESET DASAR & VARIABEL GLOBAL
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --warna-utama: #003366;    /* Biru Instansi Bawaslu */
+    --warna-utama-dark: #002244;
+    --warna-aksen: #ffcc00;   /* Kuning Emas */
+    --warna-aksen-hover: #e6b800;
+    --bg-ringan: #f4f6f9;
+    --bg-putih: #ffffff;
+    --teks-gelap: #333333;
+    --teks-mutsed: #777777;
+    --border-warna: #cbd5e1;
+}
+
+body {
+    background: var(--bg-ringan);
+    color: var(--teks-gelap);
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   2. GAYA HALAMAN LOGIN (index.html)
+   ========================================== */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+.login-box {
+    background: var(--bg-putih);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--warna-utama);
+}
+
+.login-box h2 {
+    color: var(--teks-gelap);
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.login-box p {
+    color: var(--teks-mutsed);
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Form Input Umum */
+.input-group, .form-group {
+    margin-bottom: 20px;
+}
+
+.input-group label, .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-group input, 
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-warna);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: var(--bg-putih);
+}
+
+.input-group input:focus,
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    border-color: var(--warna-utama);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 51, 102, 0.2);
+}
+
+/* Tombol Login */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: var(--warna-utama);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-login:hover {
+    background: var(--warna-utama-dark);
+}
+
+
+/* ==========================================
+   3. GAYA HALAMAN DASHBOARD (dashboard-user.html)
+   ========================================== */
+.dashboard-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background: #f8f9fa;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: var(--warna-utama);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-brand h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.user-role {
+    font-size: 12px;
+    color: var(--warna-aksen);
+    font-weight: bold;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    height: 100%;
+}
+
+.sidebar-menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 15px 20px;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background: var(--warna-utama-dark);
+    color: white;
+    border-left: 4px solid var(--warna-aksen);
+}
+
+.sidebar-menu .logout-link {
+    margin-top: auto; /* Memaksa tombol keluar berada di paling bawah */
+    color: #fca5a5;
+}
+
+.sidebar-menu .logout-link:hover {
+    background: #7f1d1d;
+    border-left: 4px solid #ef4444;
+}
+
+/* Area Konten Utama */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+
+.content-header h2 {
+    color: #1e293b;
+}
+
+/* Status Auto Save Badge */
+.status-badge {
+    padding: 6px 12px;
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Status Ketika Sedang Auto Saving */
+.status-badge.saving {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Kotak Formulir Dokumen */
+.form-section {
+    background: var(--bg-putih);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input[type="file"] {
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+}
+
+/* Tombol Submit / Kunci Dokumen */
+.btn-submit {
+    background: var(--warna-aksen);
+    color: var(--warna-utama);
+    border: none;
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: var(--warna-aksen-hover);
+}
